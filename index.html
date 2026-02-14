@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AP Festive Studio | Royal Quotes Edition</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap');
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; margin: 0; padding: 0; }
+
+        body, html { 
+            height: 100%; width: 100%; font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at center, #1a1a2e 0%, #0a0a0e 100%);
+            display: flex; justify-content: center; align-items: center;
+            overflow: hidden;
+            color: #fff;
+        }
+
+        .mobile-container { width: 92%; max-width: 400px; z-index: 10; position: relative; }
+
+        .card {
+            background: rgba(20, 20, 25, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 30px; padding: 30px 25px; text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+            border: 1.5px solid #ffd700;
+            position: relative;
+        }
+
+        .studio-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.2rem; color: #ffd700; margin-bottom: 0px;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+       
+        .sub-header {
+            font-family: 'Cinzel', serif;
+            font-size: 10px; letter-spacing: 4px; color: #ffd700;
+            margin-bottom: 25px; opacity: 0.8;
+        }
+
+        .input-field {
+            width: 100%; padding: 14px; border: 1px solid rgba(255, 215, 0, 0.3); 
+            border-radius: 12px; font-size: 14px; margin-bottom: 15px; 
+            outline: none; background: #12121b; color: #ffffff !important;
+            transition: 0.3s;
+        }
+
+        .input-field:focus { border-color: #ffd700; box-shadow: 0 0 10px rgba(255,215,0,0.2); }
+
+        .btn-magic {
+            background: linear-gradient(135deg, #8b0000 0%, #4a0000 100%);
+            color: #ffd700; border: 1px solid #ffd700; padding: 16px; width: 100%; 
+            border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer;
+            text-transform: uppercase; letter-spacing: 1px;
+            box-shadow: 0 5px 15px rgba(139, 0, 0, 0.4);
+        }
+
+        /* --- History Button Arrangement --- */
+        .footer-actions {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            border-top: 1px solid rgba(255, 215, 0, 0.1);
+            padding-top: 15px;
+        }
+
+        .btn-history-trigger {
+            background: rgba(255, 215, 0, 0.05);
+            color: #ffd700;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-family: 'Cinzel', serif;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .btn-history-trigger:hover { background: rgba(255, 215, 0, 0.15); }
+        /* --------------------------------- */
+
+        .history-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.92); backdrop-filter: blur(10px);
+            display: none; justify-content: center; align-items: center; z-index: 100;
+        }
+
+        .history-modal {
+            width: 85%; max-width: 350px; background: #12121b; border: 1.5px solid #ffd700;
+            border-radius: 20px; padding: 25px; max-height: 70vh; overflow-y: auto;
+        }
+
+        .history-item { 
+            display: flex; align-items: center; background: rgba(255,255,255,0.03); 
+            padding: 12px; border-radius: 12px; margin-bottom: 12px; text-align: left;
+            border-left: 3px solid #ffd700;
+        }
+
+        .btn-download { background: #ffd700; color: #000; border: none; padding: 15px; width: 100%; border-radius: 12px; font-weight: 700; margin-top: 15px; cursor: pointer; }
+        .btn-share { background: #25D366; color: white; border: none; padding: 15px; width: 100%; border-radius: 12px; font-weight: 700; margin-top: 10px; cursor: pointer; }
+
+        .hidden { display: none; }
+        
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-thumb { background: #ffd700; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="mobile-container">
+        <div class="card">
+            <div id="setup-screen">
+                <h1 class="studio-title">Festive Studio</h1>
+                
+                <select id="festSelect" class="input-field">
+                    <option value="diwali">🪔 Happy Diwali</option>
+                    <option value="pongal">🌾 Happy Pongal</option>
+                    <option value="newyear">🎆 Happy New Year</option>
+                    <option value="birthday">🎂 Happy Birthday</option>
+                    <option value="tamilny">☀️ Tamil New Year</option>
+                    <option value="christmas">🎄 Merry Christmas</option>
+                    <option value="eid">🌙 Eid Mubarak</option>
+                    <option value="ramadan">☪️ Ramadan Mubarak</option>
+                    <option value="anniversary">💍 Happy Anniversary</option>
+                    <option value="valentine">❤️ Valentine's Day</option>
+                    <option value="onam">🌼 Happy Onam</option>
+                    <option value="teachers">🎓 Teacher's Day</option>
+                </select>
+
+                <input type="text" id="visitorName" class="input-field" placeholder="To: Friend Name">
+                <input type="text" id="senderName" class="input-field" placeholder="From: Your Name">
+                <textarea id="userQuote" class="input-field" placeholder="Optional: Custom Message..." rows="2"></textarea>
+                
+                <button class="btn-magic" onclick="createMagic()">Generate My Wish</button>
+                
+                <div class="footer-actions">
+                    <button class="btn-history-trigger" onclick="toggleHistory(true)">📜 Recent History</button>
+                </div>
+            </div>
+
+            <div id="wish-screen" class="hidden">
+                <canvas id="posterCanvas" width="400" height="550" style="width: 100%; border-radius:15px; border:1.5px solid #ffd700;"></canvas>
+                <button class="btn-download" onclick="downloadPoster()">SAVE POSTER</button>
+                <button class="btn-share" onclick="shareToWhatsApp()">SHARE ON WHATSAPP</button>
+                <p style="font-size: 13px; color: #ffd700; margin-top: 18px; cursor:pointer; font-weight: 600;" onclick="location.reload()">← CREATE ANOTHER</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="history-overlay" id="historyOverlay">
+        <div class="history-modal">
+            <div style="display:flex; justify-content:space-between; align-items:center; color:#ffd700; margin-bottom:20px;">
+                <h3 style="font-family:'Cinzel';">Recent Wishes</h3>
+                <button onclick="toggleHistory(false)" style="background:none; border:none; color:#fff; font-size:26px; cursor:pointer;">&times;</button>
+            </div>
+            <div id="historyList"></div>
+            <button onclick="clearHistory()" style="width:100%; background:transparent; color:#ff4757; border:1px solid #ff4757; padding:10px; border-radius:10px; margin-top:15px; cursor:pointer; font-size:12px; font-weight:bold;">CLEAR ALL HISTORY</button>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('posterCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        const config = {
+            diwali: { grad: ["#1a1a2e", "#16213e"], label: "HAPPY DIWALI", emoji: "🪔", lines: ["May the divine light illuminate your soul,", "Spread happiness to every corner of your life,", "And bring endless prosperity to your home."] },
+            pongal: { grad: ["#0a2e0a", "#1a4d1a"], label: "HAPPY PONGAL", emoji: "🌾", lines: ["As the pot boils over with milk and joy,", "May your life overflow with peace and luck,", "Happy harvest to you and your family."] },
+            newyear: { grad: ["#000000", "#2c3e50"], label: "HAPPY 2026", emoji: "🎆", lines: ["New dreams, new hopes and new perspectives,", "May this year be the start of your success,", "Wishing you a grand and glorious year ahead."] },
+            birthday: { grad: ["#2d0b3d", "#4b1361"], label: "HAPPY BIRTHDAY", emoji: "🎂", lines: ["May your path be filled with beautiful flowers,", "May every wish you make today come true,", "Have a legendary year filled with magic."] },
+            tamilny: { grad: ["#4e2a07", "#8c4a05"], label: "TAMIL NEW YEAR", emoji: "☀️", lines: ["Iniya Tamil Puthandu Vazhthukal to you,", "May this year bring health and wealth,", "Let new beginnings lead to great heights."] },
+            christmas: { grad: ["#052c15", "#0a4d25"], label: "MERRY CHRISTMAS", emoji: "🎄", lines: ["May the spirit of Christmas fill your home,", "With love, laughter and unforgettable moments,", "Peace and blessings to you and your kin."] },
+            eid: { grad: ["#013220", "#004d40"], label: "EID MUBARAK", emoji: "🌙", lines: ["May Allah's blessings be with you always,", "May your faith bring you peace and joy,", "Wishing you a beautiful and holy Eid."] },
+            ramadan: { grad: ["#1a1a2e", "#2c3e50"], label: "RAMADAN MUBARAK", emoji: "☪️", lines: ["May this holy month bring you closer to Allah,", "May your prayers be answered with grace,", "Wishing you a peaceful and blessed Ramadan."] },
+            anniversary: { grad: ["#1a1a1a", "#333333"], label: "HAPPY ANNIVERSARY", emoji: "💍", lines: ["A journey of love, trust and togetherness,", "May your bond grow stronger with every day,", "Happy anniversary to a wonderful couple."] },
+            valentine: { grad: ["#4a0000", "#8b0000"], label: "VALENTINE'S DAY", emoji: "❤️", lines: ["You make my world a better place to live,", "My love for you grows deeper every second,", "Happy Valentine's Day to my special one."] },
+            onam: { grad: ["#134e5e", "#71b280"], label: "HAPPY ONAM", emoji: "🌼", lines: ["May the spirit of Onam remain everywhere,", "In whatever you do, in whatever you think,", "Have a colorful and blessed Onam festival."] },
+            teachers: { grad: ["#2c3e50", "#4ca1af"], label: "TEACHER'S DAY", emoji: "🎓", lines: ["A teacher plants the seeds of knowledge,", "That grow forever in the hearts of students,", "Thank you for being my light and guide."] }
+        };
+
+        function toggleHistory(show) {
+            document.getElementById('historyOverlay').style.display = show ? 'flex' : 'none';
+            if(show) displayHistory();
+        }
+
+        function saveActivity(name, type) {
+            let history = JSON.parse(localStorage.getItem('wishHistory')) || [];
+            history.unshift({ name, type, emoji: config[type].emoji, date: new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) });
+            if(history.length > 10) history.pop();
+            localStorage.setItem('wishHistory', JSON.stringify(history));
+        }
+
+        function displayHistory() {
+            const history = JSON.parse(localStorage.getItem('wishHistory')) || [];
+            const list = document.getElementById('historyList');
+            if(history.length === 0) { list.innerHTML = "<p style='color:#999; font-size:12px; text-align:center;'>No recent activity found.</p>"; return; }
+            list.innerHTML = history.map(item => `
+                <div class="history-item">
+                    <span style="font-size:22px; margin-right:15px;">${item.emoji}</span>
+                    <div><div style="font-size:14px; font-weight:600; color:#fff;">To: ${item.name}</div><div style="font-size:10px; opacity:0.6; color:#ffd700;">${item.date} • ${item.type.toUpperCase()}</div></div>
+                </div>
+            `).join('');
+        }
+
+        function clearHistory() { if(confirm("Do you want to clear all history?")) { localStorage.removeItem('wishHistory'); displayHistory(); } }
+
+        function drawDecoration(x, y, rotation) {
+            ctx.save(); ctx.translate(x, y); ctx.rotate(rotation);
+            ctx.strokeStyle = "#ffd700"; ctx.lineWidth = 1.5;
+            ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(40, 0); ctx.moveTo(0, 0); ctx.lineTo(0, 40);
+            ctx.moveTo(0, 0); ctx.arc(0, 0, 20, 0, Math.PI / 2); ctx.stroke();
+            ctx.restore();
+        }
+
+        function createMagic() {
+            const visitor = document.getElementById('visitorName').value;
+            const sender = document.getElementById('senderName').value;
+            const festKey = document.getElementById('festSelect').value;
+            if(!visitor || !sender) return alert("Please enter both names!");
+            
+            saveActivity(visitor, festKey);
+            const data = config[festKey];
+            const customQuote = document.getElementById('userQuote').value;
+
+            document.getElementById('setup-screen').classList.add('hidden');
+            document.getElementById('wish-screen').classList.remove('hidden');
+
+            const grad = ctx.createLinearGradient(0, 0, 0, 550);
+            grad.addColorStop(0, '#0f0f13'); grad.addColorStop(0.5, data.grad[0]); grad.addColorStop(1, '#000000');
+            ctx.fillStyle = grad; ctx.fillRect(0, 0, 400, 550);
+            
+            ctx.strokeStyle = "#ffd700"; ctx.lineWidth = 1; ctx.strokeRect(15, 15, 370, 520);
+            ctx.lineWidth = 2.5; ctx.strokeRect(20, 20, 360, 510);
+
+            drawDecoration(30, 30, 0); drawDecoration(370, 30, Math.PI/2);
+            drawDecoration(370, 520, Math.PI); drawDecoration(30, 520, -Math.PI/2);
+
+            ctx.textAlign = "center"; ctx.fillStyle = "#ffd700";
+            ctx.font = "bold 36px Cinzel"; ctx.fillText(data.label, 200, 105);
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "52px 'Great Vibes'"; ctx.fillText(visitor, 200, 180);
+            
+            ctx.shadowBlur = 30; ctx.shadowColor = "#ffd700";
+            ctx.font = "110px Arial"; ctx.fillText(data.emoji, 200, 310);
+            ctx.shadowBlur = 0;
+
+            ctx.font = "15px Poppins"; ctx.fillStyle = "rgba(255,255,255,0.85)";
+            if(customQuote) {
+                const words = customQuote.split(' ');
+                if(words.length > 5) {
+                    ctx.fillText(words.slice(0, 5).join(' '), 200, 405);
+                    ctx.fillText(words.slice(5).join(' '), 200, 425);
+                } else { ctx.fillText(customQuote, 200, 415); }
+            } else {
+                ctx.fillText(data.lines[0], 200, 400);
+                ctx.fillText(data.lines[1], 200, 420);
+                ctx.fillText(data.lines[2], 200, 440);
+            }
+            
+            ctx.fillStyle = "rgba(255,215,0,0.6)"; ctx.font = "11px Cinzel"; ctx.fillText("WITH BEST WISHES FROM", 200, 480);
+            ctx.fillStyle = "#ffd700"; ctx.font = "bold 26px Cinzel"; ctx.fillText(sender.toUpperCase(), 200, 510);
+        }
+
+        function downloadPoster() {
+            const link = document.createElement('a');
+            link.download = `AP_Royal_Wish_${Date.now()}.png`; link.href = canvas.toDataURL(); link.click();
+        }
+
+        function shareToWhatsApp() {
+            const visitor = document.getElementById('visitorName').value;
+            const msg = encodeURIComponent(`Hi ${visitor}, I have a royal surprise for you! ✨ Click here to see: ${window.location.href}`);
+            window.open(`https://wa.me/?text=${msg}`, '_blank');
+        }
+    </script>
+</body>
+</html>
